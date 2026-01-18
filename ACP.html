@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ascending & Descending Mapped Numbers</title>
+</head>
+<body>
+
+    <p>Ascending and Descending for mapped numbers</p>
+    <p id="product_value"></p>
+
+    <!-- Buttons -->
+    <button onclick="ascending()">Ascending Order</button>
+    <button onclick="descending()">Descending Order</button>
+
+    <script>
+        // Create an array of numbers
+        var numbers = [25, 12, 19, 94];
+
+        // Create a function to multiply each number
+        function myFunction(num) {
+            return num * 50;
+        }
+
+        // Map the array using the function
+        var newarray = numbers.map(myFunction);
+
+        // Print mapped values
+        document.getElementById("product_value").innerHTML =
+            "The mapped values are: " + newarray;
+
+        // Ascending order function
+        function ascending() {
+            newarray.sort(function(a, b) {
+                return a - b;
+            });
+            document.getElementById("product_value").innerHTML =
+                "The ascending order of mapped values are: " + newarray;
+        }
+
+        // Descending order function
+        function descending() {
+            newarray.sort(function(a, b) {
+                return b - a;
+            });
+            document.getElementById("product_value").innerHTML =
+                "The descending order of mapped values are: " + newarray;
+        }
+    </script>
+
+</body>
+</html>
